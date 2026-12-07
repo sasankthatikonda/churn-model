@@ -41,3 +41,6 @@ def predict(data: CustomerData):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
+    # arn:aws:s3:::churn-model-demo-sasank
+    #access key :AKIAUFBDVIA5ET4YAFCO

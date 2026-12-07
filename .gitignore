@@ -1,4 +1,7 @@
-data/
+# Ignore actual dataset files data/*
+# Allow DVC metadata files
+!data/*.dvc
+!data/.gitignore
 models/*.pkl
 *.pyc
 __pycache__/

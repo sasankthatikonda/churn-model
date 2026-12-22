@@ -7,3 +7,6 @@ models/*.pkl
 __pycache__/
 .dvc/cache
 /dvc/tmp
+.env
+.env.*
+!.env.example

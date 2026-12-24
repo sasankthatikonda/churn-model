@@ -2,7 +2,7 @@ name: MLOps Pipeline
 
 on:
     push:
-        branches: [cicd]
+        branches: [main]
 
 env:
     AWS_REGION: ap-south-1
@@ -17,18 +17,18 @@ jobs:
         
         steps:
         - name: Checkout code
-          uses: actions/checkout@v3
+          uses: actions/checkout@v4
           with:
               token: ${{ secrets.GITHUB_TOKEN }} #use built-in token
         
         - name: Set up Python
-          uses: actions/setup-python@v4
+          uses: actions/setup-python@v5
           with:
             python-version: '3.11'
 
         - name: install dependencies
           run: |
-            pip install -r requiremets.txt
+            pip install -r requirements.txt
 
         - name: Generate dataset
           run: python generate_data.py
@@ -37,7 +37,7 @@ jobs:
           run: python train.py
 
         - name: Configure AWS Credentials
-          uses: aws-actions/configure-aws-credentials@v2
+          uses: aws-actions/configure-aws-credentials@v4
           with:
             aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID}}
             aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -50,7 +50,7 @@ jobs:
 
         - name: Update inference.yaml with S3 model path
           run: |
-            Model_URI="s3://churn-model-demo-sasank/model/churn_model.pkl"
+            MODEL_URI="s3://churn-model-demo-sasank/model/churn_model.pkl"
             sed -i "s|storageUri: .*|storageUri: $MODEL_URI|g" k8s/inference.yaml
 
         - name: Commit updated inference.yaml
